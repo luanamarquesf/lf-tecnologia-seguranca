@@ -33,9 +33,9 @@ O Next.js App Router gera as páginas no build, incluindo detalhes de serviços 
 ```sh
 npm run lint
 npm run typecheck
-npm run build
+npm run build:next
 ```
 
-A publicação na Cloudflare usa OpenNext. O comando de build do projeto é `npx opennextjs-cloudflare build` (ou `npm run deploy` na máquina local). O modo `output: "export"` não gera `.next/standalone`, e o passo de cache do OpenNext falha por isso. Para desenvolvimento, use `npm run dev`. Para ver o site no runtime da Cloudflare, use `npm run preview`.
+Na Cloudflare, o comando de build é `npm run build`. Ele gera `.open-next` antes do deploy. O deploy (`npx wrangler deploy`) procura `.open-next/.build/open-next.config.edge.mjs`; um `next build` sozinho não cria esse arquivo. Para desenvolvimento, use `npm run dev`. O build da Cloudflare pede Node.js 22.19 ou superior.
 
 A referência comercial para busca, filtragem e organização dos cards foi a [categoria de kits na loja Intelbras](https://apploja.intelbras.com.br/seguranca-eletronica/kit). A marca e as imagens ilustrativas foram criadas para este projeto.
