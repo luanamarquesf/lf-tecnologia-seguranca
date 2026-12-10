@@ -4,7 +4,7 @@ Site institucional e catálogo de orçamento da LF Soluções Tecnológicas e Se
 
 ## Executar
 
-Requisitos: Node.js 20.9 ou superior e npm.
+Requisitos: Node.js 20.9 ou superior e npm. O build na Cloudflare, com Wrangler 4, pede Node.js 22.19 ou superior.
 
 ```powershell
 npm ci
@@ -26,7 +26,7 @@ Os valores com prefixo `NEXT_PUBLIC_` são públicos e incorporados no build. Ge
 
 ## Arquitetura
 
-O Next.js App Router produz páginas estáticas, incluindo detalhes de serviços e produtos via `generateStaticParams`. Pesquisa, filtros, formulário e lista de orçamento são componentes de cliente. O carrinho guarda códigos de produto e quantidades em `localStorage`. O formulário usa React Hook Form e Zod para preparar a mensagem em memória. O envio é feito pelo usuário no WhatsApp. O catálogo lê dados tipados pela interface em `src/lib/repository.ts`. Uma API pode substituir a fonte de dados nesse módulo, mantendo o contrato de apresentação e o modelo de especificações por produto.
+O Next.js App Router gera as páginas no build, incluindo detalhes de serviços e produtos via `generateStaticParams`. A Cloudflare publica esse resultado com OpenNext, no runtime de Workers. Pesquisa, filtros, formulário e lista de orçamento são componentes de cliente. O carrinho guarda códigos de produto e quantidades em `localStorage`. O formulário usa React Hook Form e Zod para preparar a mensagem em memória. O envio é feito pelo usuário no WhatsApp. O catálogo lê dados tipados pela interface em `src/lib/repository.ts`. Uma API pode substituir a fonte de dados nesse módulo, mantendo o contrato de apresentação e o modelo de especificações por produto.
 
 ## Verificar e publicar
 
@@ -36,6 +36,6 @@ npm run typecheck
 npm run build
 ```
 
-O build exporta o site para `out/`. Sirva essa pasta em hospedagem estática com suporte a URLs de diretório e a `404.html`. Para testar a exportação localmente, use `npx serve out`. Para desenvolvimento, use `npm run dev`.
+A publicação na Cloudflare usa OpenNext. O comando de build do projeto é `npx opennextjs-cloudflare build` (ou `npm run deploy` na máquina local). O modo `output: "export"` não gera `.next/standalone`, e o passo de cache do OpenNext falha por isso. Para desenvolvimento, use `npm run dev`. Para ver o site no runtime da Cloudflare, use `npm run preview`.
 
 A referência comercial para busca, filtragem e organização dos cards foi a [categoria de kits na loja Intelbras](https://apploja.intelbras.com.br/seguranca-eletronica/kit). A marca e as imagens ilustrativas foram criadas para este projeto.
